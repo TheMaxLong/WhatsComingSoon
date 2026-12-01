@@ -7,7 +7,8 @@ premieres (new, returning, revivals) for the next 180 days.
 - `index.html` reads it. Saved titles (★) live in the browser only.
 - `check.mjs` tests the parsers offline. Run it after touching `fetch.mjs`.
 - `refresh.sh` re-runs the check + fetch and pushes the data. The Mac runs it daily at
-  5:17 AM via `~/Library/LaunchAgents/com.max.whatscomingsoon.plist`
+  5:17 AM from a second clone at `~/.whatscomingsoon` (launchd can't read ~/Documents),
+  via `~/Library/LaunchAgents/com.max.whatscomingsoon.plist`. Pull before editing here.
   (log: `~/Library/Logs/whatscomingsoon.log`). Off switch:
   `launchctl bootout gui/$(id -u)/com.max.whatscomingsoon`.
 
