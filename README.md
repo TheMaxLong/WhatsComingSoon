@@ -16,3 +16,12 @@ premieres (new, returning, revivals) for the next 180 days.
 
 Not covered: old shows newly added to a streaming library (TVmaze tracks new
 episodes, not catalog moves).
+
+## sync/ — MY LIST sync (Vercel project `waww-sync`)
+
+`sync/api/sync.js` is the one endpoint (POST /api/sync, `X-Sync-Code` header =
+the `SYNC_CODE` env var). It merges a device's list with the stored copy in the
+private Blob store `waww-mylist` and returns the result. `sync/check.mjs` tests
+the merge rule offline. Deployed from these files through the Vercel API; the
+live URL is https://waww-sync.vercel.app/api/sync.
+
