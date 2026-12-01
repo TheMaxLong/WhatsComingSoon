@@ -4,7 +4,9 @@ Companion to What Are We Watching: upcoming movies (theaters + streaming) and se
 premieres (new, returning, revivals) for the next 180 days.
 
 - `fetch.mjs` builds `data/upcoming.json` from TVmaze and Wikipedia (no keys).
-- `index.html` reads it. Saved titles (★) live in the browser only.
+- The page is CH 04 of What Are We Watching (TheMaxLong/WhatAreWeWatchingv503,
+  `src/soon.js`), which fetches `data/upcoming.json` from this site. `index.html`
+  here only redirects there.
 - `check.mjs` tests the parsers offline. Run it after touching `fetch.mjs`.
 - `refresh.sh` re-runs the check + fetch and pushes the data. The Mac runs it daily at
   5:17 AM from a second clone at `~/.whatscomingsoon` (launchd can't read ~/Documents),
