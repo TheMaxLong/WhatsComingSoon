@@ -1,0 +1,15 @@
+# COMING SOON
+
+Companion to What Are We Watching: upcoming movies (theaters + streaming) and series
+premieres (new, returning, revivals) for the next 180 days.
+
+- `fetch.mjs` builds `data/upcoming.json` from TVmaze and Wikipedia (no keys).
+- `index.html` reads it. Saved titles (★) live in the browser only.
+- `check.mjs` tests the parsers offline. Run it after touching `fetch.mjs`.
+- `refresh.sh` re-runs the check + fetch and pushes the data. The Mac runs it daily at
+  5:17 AM via `~/Library/LaunchAgents/com.max.whatscomingsoon.plist`
+  (log: `~/Library/Logs/whatscomingsoon.log`). Off switch:
+  `launchctl bootout gui/$(id -u)/com.max.whatscomingsoon`.
+
+Not covered: old shows newly added to a streaming library (TVmaze tracks new
+episodes, not catalog moves).
