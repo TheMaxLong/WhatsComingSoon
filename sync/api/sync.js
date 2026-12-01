@@ -12,7 +12,7 @@
 // one side's change from the stored copy; that device still holds it locally and puts it
 // back on its next sync. Fine for a movie list (owner: "out of whack sometimes… okay").
 import { merge } from "../lib/merge.js";
-import { cors, authed, json, readJson, writeJson, LIST_ID, listKey } from "../lib/http.js";
+import { cors, authed, json, readJson, writeJson, LIST_ID, listKey, REGISTRY_KEY } from "../lib/http.js";
 
 const MAX_BYTES = 512 * 1024;
 const MAX_ENTRIES = 5000;
@@ -30,6 +30,11 @@ export async function POST(req) {
   try { body = JSON.parse(text); } catch { return json(400, { error: "not json" }, h); }
   const list = body && typeof body.list === "string" ? body.list : "max";
   if (!LIST_ID.test(list)) return json(400, { error: "bad list" }, h);
+  // a deleted list stays deleted: a device still on it is told so (410) instead of bringing it back
+  if (list !== "max") {
+    const lists = (await readJson(REGISTRY_KEY, null))?.lists || [];
+    if (!lists.some(l => l.id === list)) return json(410, { error: "list deleted", list }, h);
+  }
   const key = listKey(list);
   const stored = (await readJson(key, {})).entries || {};
   const merged = merge(stored, body && typeof body.entries === "object" ? body.entries : {});

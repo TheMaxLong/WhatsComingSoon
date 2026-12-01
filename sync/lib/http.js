@@ -42,3 +42,4 @@ export const LIST_ID = /^[a-z0-9-]{1,40}$/;
 // "max" keeps the key the first version used, so nothing already synced moves
 export const listKey = id => (id === "max" ? "mylist/entries.json" : `lists/${id}.json`);
 export const DEFAULT_LISTS = [{ id: "max", name: "Max's list" }];
+export const REGISTRY_KEY = "lists/index.json";
